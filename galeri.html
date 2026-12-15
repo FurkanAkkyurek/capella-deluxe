@@ -78,8 +78,8 @@ const T={tr:{},en:{n1:'Spaces',n2:'Services',n3:'Gallery',n4:'FAQ',c1:'Check a d
 $$('[data-t]').forEach(e=>T.tr[e.dataset.t]=e.innerHTML);
 const CAT={tr:{all:'Tümü',video:'Videolar',real:'Gerçek davetler',mekan:'Mekân',bahce:'Bahçe',detay:'Detaylar'},en:{all:'All',video:'Videos',real:'Real events',mekan:'Venue',bahce:'Garden',detay:'Details'}};
 let L='tr';try{L=localStorage.getItem('cap-lang')||'tr'}catch(e){}
-{let th='light';try{th=localStorage.getItem('cap-theme')||'light'}catch(e){}document.body.classList.toggle('light',th!=='dark')}
-$('#thm').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('cap-theme',l?'light':'dark')}catch(e){}};
+{let th='light';try{th=localStorage.getItem('cap-theme2')||'light'}catch(e){}document.body.classList.toggle('light',th!=='dark')}
+$('#thm').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('cap-theme2',l?'light':'dark')}catch(e){}};
 let F=(location.hash||'#all').slice(1);if(!CAT.tr[F])F='all';
 const items=[];D.vid.forEach(v=>items.push({t:'v',c:'video',...v}));D.img.forEach(m=>items.push({t:'i',...m}));
 // interleave: videos spread among images for "all"

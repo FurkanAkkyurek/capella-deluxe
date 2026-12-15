@@ -710,9 +710,9 @@ function countUp(b){const n=+b.dataset.n,t0c=performance.now(),loc=L==='tr'?'tr-
 /* scroll-fill words */
 let W=[];function words(){const p=$('#fill');p.innerHTML=p.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');W=$$('#fill .w')}
 /* theme */
-{let th='light';try{th=localStorage.getItem('cap-theme')||'light'}catch(e){}document.body.classList.toggle('light',th!=='dark')}
+{let th='light';try{th=localStorage.getItem('cap-theme2')||'light'}catch(e){}document.body.classList.toggle('light',th!=='dark')}
 const setTC=()=>document.querySelector('meta[name=theme-color]').content=document.body.classList.contains('light')?'#f6f1e9':'#0c0a0b';setTC();
-$('#thm').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('cap-theme',l?'light':'dark')}catch(e){}setTC()};
+$('#thm').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('cap-theme2',l?'light':'dark')}catch(e){}setTC()};
 /* min date */
 {const d=new Date(),z=n=>String(n).padStart(2,'0');$('#fd').min=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
 /* active link */
