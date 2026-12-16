@@ -568,6 +568,29 @@ body.go .phero h1 b{animation:rise 1.3s cubic-bezier(.2,.7,.1,1) .1s forwards}
 .hpop button{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(12,10,11,.6);display:grid;place-items:center;color:#fff}
 .hs.sel .d{background:#fff;transform:scale(1.3)!important}
 @media(max-width:860px){.hpop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;height:auto;max-height:72vh;z-index:140;box-shadow:0 20px 60px rgba(0,0,0,.5)}.hpop img{height:220px}.hs .d{width:26px;height:26px;left:-13px;top:-13px}}
+
+/* ---- mobile / overlay menu ---- */
+.ov{display:flex;flex-direction:column;justify-content:flex-start;align-content:normal;padding:120px clamp(22px,6vw,90px) 30px;overflow-y:auto;background:var(--bg)}
+.ov>a{display:flex;align-items:center;gap:18px;font:300 clamp(40px,9vw,92px)/1.05 "Cormorant Garamond",serif;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ivory)}
+.ov>a em{flex:none;min-width:30px;font:400 11px "JetBrains Mono",monospace;letter-spacing:.08em;color:var(--acc);margin:0}
+.ov>a::after{content:"→";margin-left:auto;font:300 20px "Inter Tight",sans-serif;color:var(--acc);opacity:.5;transition:transform .4s,opacity .4s}
+.ov.on>a:hover{transform:none}.ov>a:hover::after{opacity:1;transform:translateX(6px)}
+.ov .ovinfo{position:static;order:20;margin-top:auto;padding-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:10px;left:auto;bottom:auto}
+.ov .ovinfo a,.ov.on .ovinfo a{opacity:1!important;transform:none!important;font:500 12px/1 "JetBrains Mono",monospace!important;letter-spacing:.08em;text-transform:uppercase;display:flex!important;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 20px;border-radius:999px;transition:background .3s,color .3s}
+.ov .ovinfo a.lbl{border:1px solid rgba(var(--fgr),.25);color:var(--ivory)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov .ovinfo a.lbl:hover{background:var(--ivory);color:var(--bg)!important}
+.ov .ovtag{order:15;margin-top:28px;color:var(--mute);font-size:14px}
+body:has(.ov.on){overflow:hidden}
+body:has(.ov.on) .wa,body:has(.ov.on) .totop{opacity:0!important;pointer-events:none!important;transform:scale(.6)!important}
+body:has(.ov.on) .nav{color:var(--ivory)!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;transform:translateX(-50%)!important}
+body:has(.ov.on) .nav .brand .logo{filter:none!important}
+body:has(.ov.on) .nav .thm,body:has(.ov.on) .nav .lang{border-color:rgba(var(--fgr),.25)!important;background:transparent!important}
+body:has(.ov.on) .nav .lang button.on{background:var(--ivory)!important;color:var(--bg)!important}
+.menu i{position:relative;width:18px;height:10px;border:0!important}
+.menu i::before,.menu i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;border-radius:2px;transition:transform .45s cubic-bezier(.7,0,.2,1),top .45s}
+.menu i::before{top:0}.menu i::after{top:8.5px}
+.menu[aria-expanded=true] i::before{top:4.25px;transform:rotate(45deg)}.menu[aria-expanded=true] i::after{top:4.25px;transform:rotate(-45deg)}
+@media(max-width:600px){.ov{padding-top:100px}.ov>a{font-size:clamp(36px,11vw,52px);padding:12px 0}.ov .ovinfo{grid-template-columns:1fr}}
 /* ---- micro animations ---- */
 .btn i{display:inline-block;animation:nudge 3.2s ease-in-out infinite}
 @keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(5px)}90%{transform:translateX(0)}}

@@ -24,7 +24,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-hei
 .ib{all:unset;cursor:pointer;height:40px;min-width:40px;padding:0 10px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(var(--fgr),.25);display:grid;place-items:center;font:400 12px "JetBrains Mono",monospace}
 .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5}
 .ib .moon{display:none}body.light .ib .moon{display:block}body.light .ib .sun{display:none}
-@media(max-width:860px){.nav .l{display:none}.nav{grid-template-columns:auto 1fr}.nav .brand{justify-self:start}.nav .btn{display:none}}
+@media(max-width:860px){.nav{grid-template-columns:auto 1fr;border-radius:26px;padding:10px 10px 8px 18px}.nav .brand{justify-self:start}.nav .btn{display:none}.nav .l{grid-column:1/-1;order:3;overflow-x:auto;scrollbar-width:none;padding-top:6px;border-top:1px solid var(--line);margin-top:4px}.nav .l::-webkit-scrollbar{display:none}.nav .l a{white-space:nowrap;padding:9px 13px;font-size:14px}.tabs{top:128px}}
 .hd{padding:clamp(70px,10vw,130px) 0 40px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
 .hd h1{font-size:clamp(64px,11vw,170px)}.hd p{max-width:38ch;color:var(--mute);margin:0}
 .tabs{position:sticky;top:84px;z-index:40;display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;background:linear-gradient(var(--bg) 70%,transparent)}
