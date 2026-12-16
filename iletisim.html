@@ -494,6 +494,94 @@ body.go .phero h1 b{animation:rise 1.3s cubic-bezier(.2,.7,.1,1) .1s forwards}
 @media(max-width:900px){.cg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.cg{grid-template-columns:1fr}}
 .page-sub .cta{padding-top:clamp(90px,10vw,140px)}
 </style>
+<style>
+/* ---- day/night ---- */
+.dn,.dc,.rv5{padding:clamp(90px,11vw,150px) clamp(20px,4vw,48px) 0}
+.dn .hd,.dc .hd,.rv5 .hd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}.dn .hd p{max-width:38ch;color:var(--mute);margin:0}
+.cmpw{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;user-select:none;touch-action:pan-y;box-shadow:0 30px 60px rgba(0,0,0,.14)}
+.cmpw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmpw .a{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.cmpw .tg{position:absolute;top:18px;padding:8px 14px;border-radius:999px;background:rgba(12,10,11,.6);backdrop-filter:blur(8px);color:#fff;font:400 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.cmpw .tg.l{left:18px}.cmpw .tg.r{right:18px}
+.cmpw .hd2{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.4);pointer-events:none}
+.cmpw .hd2 span{position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#d2bf7c;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:hint 2.6s ease-in-out 1.2s 2}
+.cmpw .hd2 svg{width:24px;height:24px;fill:none;stroke:#15110e;stroke-width:1.8}
+@keyframes hint{25%{transform:translateX(-14px)}75%{transform:translateX(14px)}}
+.cmpw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.dn .note{margin:14px 0 0;color:var(--mute);font-size:13px}
+/* ---- decor ---- */
+.dctabs{display:flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(var(--fgr),.03)}
+.dctabs button{all:unset;cursor:pointer;padding:12px 22px;border-radius:999px;font:400 clamp(20px,1.8vw,24px)/1 "Cormorant Garamond",serif;transition:background .4s,color .4s}
+.dctabs button.on{background:var(--acc);color:#15110e}
+.dcg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;height:min(64vh,560px)}
+.dcg figure{position:relative;margin:0;border-radius:18px;overflow:hidden;background:var(--bg2)}
+.dcg figure:first-child{grid-row:span 2}.dcg{grid-template-rows:1fr 1fr}
+.dcg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.dcg img.on{opacity:1;transform:none}
+.dcg figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(12,10,11,.6);color:#fff;font-size:13px;backdrop-filter:blur(6px)}
+.dcn{color:var(--mute);max-width:60ch;margin:18px 0 0;min-height:1.6em;transition:opacity .4s}
+@media(max-width:800px){.dcg{grid-template-columns:1fr 1fr;height:auto}.dcg figure{aspect-ratio:1}.dcg figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+/* ---- film ---- */
+.film{padding:clamp(90px,11vw,150px) clamp(20px,4vw,48px) 0;max-width:1400px;margin:auto}
+.fw{position:relative;aspect-ratio:21/9;min-height:360px;border-radius:26px;overflow:hidden;color:#fff;isolation:isolate}
+.fw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:kb3 18s ease-in-out infinite alternate}
+@keyframes kb3{to{transform:scale(1.12) translateX(-2%)}}
+.fw::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,10,11,.78),rgba(12,10,11,.2))}
+.fo{position:absolute;left:clamp(24px,5vw,70px);top:50%;transform:translateY(-50%);max-width:560px}
+.fo h2{font-size:clamp(40px,5vw,78px);margin:16px 0 30px}.fo .lbl{color:rgba(255,255,255,.75)}
+.fplay{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:16px;padding:8px 26px 8px 8px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);font:500 13px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:background .4s}
+.fplay:hover{background:rgba(255,255,255,.22)}
+.fplay .pc{position:relative;width:58px;height:58px;border-radius:50%;background:#d2bf7c;display:grid;place-items:center}.fplay .pc::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(210,191,124,.7);animation:pin 2s infinite}
+.fplay svg{width:22px;height:22px;fill:#15110e;margin-left:3px}
+.fmod{position:fixed;inset:0;z-index:130;background:rgba(8,6,7,.94);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .4s}
+.fmod.on{opacity:1;pointer-events:auto}.fmod video{width:min(92vw,1280px);max-height:84vh;border-radius:14px;background:#000}
+.fmod .fx{all:unset;cursor:pointer;position:absolute;top:18px;right:20px;color:#fff;font:400 12px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:12px}
+@media(max-width:700px){.fw{aspect-ratio:auto;min-height:520px}.fo{top:auto;bottom:30px;transform:none;right:24px}}
+/* ---- reviews ---- */
+.gbadge{display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:999px;border:1px solid var(--line);transition:border-color .3s}
+.gbadge:hover{border-color:var(--acc)}.gbadge b{font:300 34px/1 "Cormorant Garamond",serif}.gbadge .st{color:#e0b34a;letter-spacing:2px}.gbadge small{color:var(--mute)}
+.rvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.rc{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:rgba(var(--fgr),.02);display:flex;flex-direction:column;transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.rc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.1)}
+.rc img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rc blockquote{margin:0;padding:26px 26px 0;font:italic 400 clamp(20px,1.7vw,24px)/1.4 "Cormorant Garamond",serif;flex:1;position:relative}
+.rc blockquote::before{content:"“";position:absolute;left:18px;top:-24px;font:400 80px/1 "Cormorant Garamond",serif;color:var(--acc)}
+.rc figcaption{display:flex;align-items:center;gap:12px;padding:22px 26px 26px}
+.rc .av{width:44px;height:44px;border-radius:50%;background:var(--acc);color:#15110e;display:grid;place-items:center;font:500 18px "Cormorant Garamond",serif}
+.rc b{display:block;font-weight:500}.rc small{color:var(--mute);font-size:12.5px}
+@media(max-width:900px){.rvg{grid-template-columns:1fr}}
+/* ---- plan summary ---- */
+.plan{margin-top:34px;padding:24px 26px;border-radius:18px;border:1px solid rgba(210,191,124,.45);background:linear-gradient(140deg,rgba(210,191,124,.14),rgba(210,191,124,.03));max-width:460px}
+.plan dl{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:16px 0 0}
+.plan dt{font:400 11px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.plan dd{margin:4px 0 0;font:400 22px/1.2 "Cormorant Garamond",serif;transition:color .4s}
+.plan dd.fl{color:var(--acc)}
+.plan p{margin:16px 0 0;font-size:14px;color:var(--mute);min-height:1.4em}
+/* ---- hotspot detail ---- */
+.hs .d{cursor:pointer;pointer-events:auto}.hs .hlb{cursor:pointer;pointer-events:auto}
+.aerial .hint{position:absolute;right:20px;bottom:18px;z-index:3;color:#fff;font:400 12px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.6);opacity:0;transition:opacity .6s 1.4s}
+.aerial.live .hint{opacity:1}
+.hpop{position:absolute;z-index:5;right:22px;top:22px;bottom:22px;width:min(380px,42%);border-radius:18px;overflow:hidden;background:rgba(12,10,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;display:flex;flex-direction:column;transform:translateX(30px);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.hpop.on{opacity:1;transform:none;pointer-events:auto}
+.hpop img{width:100%;height:55%;object-fit:cover}
+.hpop div{padding:22px 24px}.hpop h3{font-size:36px;margin:8px 0 10px}.hpop p{margin:0;color:rgba(255,255,255,.8);font-size:15px}
+.hpop .lbl{color:#d2bf7c}
+.hpop button{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(12,10,11,.6);display:grid;place-items:center;color:#fff}
+.hs.sel .d{background:#fff;transform:scale(1.3)!important}
+@media(max-width:860px){.hpop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto;height:auto;max-height:72vh;z-index:140;box-shadow:0 20px 60px rgba(0,0,0,.5)}.hpop img{height:220px}.hs .d{width:26px;height:26px;left:-13px;top:-13px}}
+/* ---- micro animations ---- */
+.btn i{display:inline-block;animation:nudge 3.2s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(5px)}90%{transform:translateX(0)}}
+.ws .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.ws .wd>b{display:inline-block;font-weight:inherit;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.ws.in .wd>b{transform:none}
+.kz img{transition:transform 7s cubic-bezier(.2,.7,.2,1)!important;transform:scale(1.12)}
+.kz.in img,.kz.inz img{transform:scale(1)}
+.tl .lf::after{content:"";position:absolute;left:-1px;right:-1px;height:80px;top:0;background:linear-gradient(transparent,#fff,transparent);opacity:.7;animation:flow 2.8s linear infinite}
+@keyframes flow{from{transform:translateY(-80px)}to{transform:translateY(100vh)}}
+.tl .lf{overflow:hidden}
+.fi .ic svg{transition:transform .6s cubic-bezier(.3,1.6,.5,1)}.fi:hover .ic svg{transform:rotate(-12deg) scale(1.15)}
+.tc .go,.fi .go{transition:opacity .5s,transform .6s cubic-bezier(.3,1.6,.5,1)}
+</style>
 </head>
 <body class="light page-sub">
 <div class="pre" id="pre" aria-hidden="true" style="transition-duration:.6s"><svg class="logo" viewBox="0 0 1414 525" role="img" aria-label="Capella Deluxe"><g class="stars" fill="#c9b770"><path class="s1" d="M268,27 Q282,231 480,245 Q282,259 268,463 Q254,259 56,245 Q254,231 268,27Z"/><path class="s2" d="M423,0 Q430,73 513,80 Q430,87 423,160 Q416,87 333,80 Q416,73 423,0Z"/><path class="s3" d="M67,289 Q72,342 124,347 Q72,352 67,405 Q62,352 10,347 Q62,342 67,289Z"/></g><text x="338" y="405" font-family="Jost,Futura,sans-serif" font-size="150" letter-spacing="58" fill="currentColor">CAPELLA</text><text x="702" y="520" font-family="Jost,Futura,sans-serif" font-size="56" letter-spacing="30" fill="currentColor">DELUXE</text></svg><div class="ct" id="pct">0</div><div class="bar" id="pbar"></div></div>
@@ -540,7 +628,7 @@ body.go .phero h1 b{animation:rise 1.3s cubic-bezier(.2,.7,.1,1) .1s forwards}
 <section class="cta" id="rezervasyon">
   <div class="arc"></div>
   <div class="wrap g">
-    <div><div class="lbl" data-t="r0">Rezervasyon</div><h2 style="margin:18px 0 26px" data-t="r1">Tarihiniz <em>müsait mi?</em></h2><p class="lead" data-t="r2">Davet türünüzü, tarihinizi ve yaklaşık misafir sayınızı paylaşın; ekibimiz WhatsApp üzerinden size dönsün.</p></div>
+    <div><div class="lbl" data-t="r0">Rezervasyon</div><h2 style="margin:18px 0 26px" data-t="r1">Tarihiniz <em>müsait mi?</em></h2><p class="lead" data-t="r2">Davet türünüzü, tarihinizi ve yaklaşık misafir sayınızı paylaşın; ekibimiz WhatsApp üzerinden size dönsün.</p><div class="plan up" id="plan"><div class="lbl" data-t="pl0">Davet planınız</div><dl><div><dt data-t="pl1">Davet</dt><dd id="pl-t">—</dd></div><div><dt data-t="pl2">Tarih</dt><dd id="pl-d">—</dd></div><div><dt data-t="pl3">Misafir</dt><dd id="pl-g">—</dd></div><div><dt data-t="pl4">Alan</dt><dd id="pl-h">—</dd></div></dl><p id="pl-s"></p></div></div>
     <form id="bf">
       <label><span data-t="f1">Ad soyad</span><input id="fn" required autocomplete="name"></label>
       <label><span data-t="f2">Telefon</span><input id="fp" type="tel" required autocomplete="tel"></label>
@@ -554,6 +642,12 @@ body.go .phero h1 b{animation:rise 1.3s cubic-bezier(.2,.7,.1,1) .1s forwards}
   </div>
 </section>
 
+<section class="rv5 wrap"><div class="hd"><div><div class="lbl" data-t="rw0">Misafirlerimiz anlatıyor</div><h2 style="margin-top:18px" data-t="rw1">Bir gecenin <em>hatırası</em></h2></div><a class="gbadge" href="https://www.google.com/maps/place/Capella+Deluxe/@37.1829636,33.1863826,17z" target="_blank" rel="noopener"><b>4,5</b><span class="st">★★★★★</span><small data-t="rw2">Google'da 18 yorum ↗</small></a></div>
+<div class="rvg">
+<figure class="rc up"><img src="img/gal-real-3.webp" alt="" loading="lazy"><blockquote data-t="rw3">"Nişanımız için tercih ettiğimiz salonu ve özellikle Alihan Bey'in ilgisini çok beğendik. Baştan sona her konuda çok ilgili, güler yüzlü ve yardımcıydı… gönül rahatlığıyla tavsiye ederiz."</blockquote><figcaption><span class="av">G</span><span><b>Gökçe G.</b><small data-t="rw4">Nişan · Eylül 2026 · Google yorumu</small></span></figcaption></figure>
+<figure class="rc up" style="transition-delay:.1s"><img src="img/gal-real-1.webp" alt="" loading="lazy"><blockquote data-t="rw5">"Salon çok güzeldi, çalışanlar çok ilgiliydi… Salonun ferahlığı, çalışanların disiplini, her şey çok güzeldi. Biz nişan için tercih ettik; kına ve düğünde de kesinlikle tercihimiz olabilir."</blockquote><figcaption><span class="av">İ</span><span><b>İbrahim Ö.</b><small data-t="rw6">Nişan · Aralık 2026 · Google yorumu</small></span></figcaption></figure>
+<figure class="rc up" style="transition-delay:.2s"><img src="img/gal-real-8.webp" alt="" loading="lazy"><blockquote data-t="rw7">"Nişanım için tercih ettik. Mekan çok güzel ayrıca tüm arkadaşlar çok ilgiliydi. Rümeysa Hanım ve ekibine çok teşekkür ediyoruz, her şey çok güzeldi."</blockquote><figcaption><span class="av">H</span><span><b>Hilal Ö.</b><small data-t="rw8">Nişan · Kasım 2026 · Google yorumu</small></span></figcaption></figure>
+</div></section>
 <section class="visit" id="konum">
   <div class="t">
     <div class="lbl" data-t="k0">Ziyaret</div><h2 style="margin-top:18px;font-size:clamp(44px,5.4vw,84px)" data-t="k1">Gelin, <em>yerinde görün</em></h2>
@@ -585,7 +679,7 @@ body.go .phero h1 b{animation:rise 1.3s cubic-bezier(.2,.7,.1,1) .1s forwards}
 <script>
 {
 const NUL=document.createElement('div');const $=s=>document.querySelector(s)||NUL,$$=s=>[...document.querySelectorAll(s)];
-const T={tr:{},en:{menu:'Menu',n1:'Spaces',n2:'Services',n3:'Gallery',n4:'Reservation',h0:'Karaman · Weddings · Engagements · Henna',h1:'The most',h2:'<em>beautiful</em> night.',h3:'In the heart of Karaman, a stage worthy of your celebration — indoors and under the open sky.',c1:'Check a date',c2:'Explore spaces',sc:'Scroll',bride:'Bride',groom:'Groom',u2:'Two stories meet in <em>a single dance</em>.',s0:'Capella Deluxe',s1:'In the centre of Karaman, Capella Deluxe hosts your wedding, engagement and henna nights across indoor and open-air spaces — with care from the first guest to the last song.',s2:'Open-air garden, grand hall and boutique hall at one address. On-site parking, venue visits by appointment.',a0:'Spaces',a1:'A space for <em>every occasion</em>',a2:'From a grand wedding to an intimate henna night; indoor and open-air options.',a7:'<b>Seated:</b> guests hosted at tables.',a8:'<b>Total capacity:</b> upper limit including cocktail and standing areas.',e0:'Celebrate',g0:'Gallery',g1:'Scenes from <em>the venue</em>',g3:'Scroll →',g4:'Full gallery',p0:'Process',p1:'Ready in <em>three steps</em>',r0:'Reservation',r1:'Is your date <em>available?</em>',r2:'Share your event type, date and approximate guest count; our team will reply on WhatsApp.',f1:'Full name',f2:'Phone',f3:'Event type',f4:'Date',f5:'Guests',f6:'Send via WhatsApp',f7:'The form passes your details to WhatsApp as a ready message.',o1:'Contact',o2:'Location',o3:'Central Karaman',o4:'Open in Maps ↗',o5:'Pages',o6:'Legal',o7:'Privacy notice (KVKK)',o8:'Cookie policy',o9:'Karaman, Türkiye',view:'View',close:'Close ✕',n5:'FAQ',v0:'Services',v1:'Every detail, <em>considered</em>',v2:'You enjoy the moment; our team takes care of the rest.',t0:'The flow of a night',t1:'From welcome <em>to the last dance</em>',t2:'A sample wedding flow. We plan the timing and programme together around your celebration.',q0:'FAQ',q1:'Questions <em>you may have</em>',k0:'Visit',k1:'Come and <em>see it in person</em>',k2:'Appointment',k3:'Get directions',k4:'Book a visit',o10:'Back to top ↑',e1:'Capella Deluxe · aerial view',nl4:'FAQ',c3:'Meet Capella',s3:'Karaman · 2026',e2:'Love',e3:'Promise',e4:'Memory',e5:'Celebration',e6:'Henna',o13:'Made by Fuli Creative',nh:'Home',pv:'Previous',nx:'Next',n6:'Contact',a9:'All spaces',ta1:'Open-Air Garden',ta2:'Grand Hall',ta3:'Boutique Hall',tb1:'Under the sky, with a tree-lined walk and stage.',tb2:'Every season; light, sound and stage ready.',tb3:'For henna, promise and family gatherings.',tc1:'Up to 1,200 guests',tc2:'Up to 700 guests',tc3:'Up to 250 guests',ph1:'Capella Deluxe · Spaces',ph2:'Spaces',ph3:'Open-air garden, grand hall and boutique hall: a stage for every kind of celebration.',ph4:'Spaces',ph5:'Capella Deluxe · Services',ph6:'Services',ph7:'Everything for your night, from light and stage to the bridal suite, and how the evening flows.',ph8:'Services',ph9:'Capella Deluxe · FAQ',ph10:'Questions',ph11:'Answers to the questions couples ask us most.',ph12:'FAQ',ph13:'Capella Deluxe · Contact',ph14:'Contact',ph15:'Check your date, visit us, or simply say hello.',ph16:'Contact',x0:'Comparison',x1:'Spaces <em>side by side</em>',x2:'See which space fits your guest count and event type in seconds.',x3:'Seated',x4:'Total capacity',x5:'Season',x6:'Summer',x7:'All year',x7b:'All year',x8:'Best for',x9:'Weddings, engagements',x10:'Weddings, engagements, henna',x11:'Henna, promise, family',x12:'Stage',x13:'Not sure which one suits you?',x14:'Let us choose together',y0:'Event types',y1:'Made for <em>every celebration</em>',y2:'From weddings to promise ceremonies, every event has its own flow and needs.',y3:'Wedding',y4:'A big night with a long guest list, first dance and stage programme.',y5:'Engagement',y6:'An elegant evening of rings, family and friends.',y7:'Henna night',y8:'An intimate night of tradition, music and colour.',y9:'Promise & coffee',y10:'A simple, stylish meeting of two families.',z1:'Phone',z2:'Write now',z3:'E-mail',z4:'Address',z5:'Central Karaman',q2:'Have a question?',q3:'Write to our team directly.',p2:'From the first message to the big night, we are with you at every step.',p3:'Reserve your date <em>today</em>',o11:'Let us plan your <em>dream night together</em>',o12:'Indoor and open-air spaces for weddings, engagements and henna nights in Karaman.',f8:'Preferred space'}};
+const T={tr:{},en:{menu:'Menu',n1:'Spaces',n2:'Services',n3:'Gallery',n4:'Reservation',h0:'Karaman · Weddings · Engagements · Henna',h1:'The most',h2:'<em>beautiful</em> night.',h3:'In the heart of Karaman, a stage worthy of your celebration — indoors and under the open sky.',c1:'Check a date',c2:'Explore spaces',sc:'Scroll',bride:'Bride',groom:'Groom',u2:'Two stories meet in <em>a single dance</em>.',s0:'Capella Deluxe',s1:'In the centre of Karaman, Capella Deluxe hosts your wedding, engagement and henna nights across indoor and open-air spaces — with care from the first guest to the last song.',s2:'Open-air garden, grand hall and boutique hall at one address. On-site parking, venue visits by appointment.',a0:'Spaces',a1:'A space for <em>every occasion</em>',a2:'From a grand wedding to an intimate henna night; indoor and open-air options.',a7:'<b>Seated:</b> guests hosted at tables.',a8:'<b>Total capacity:</b> upper limit including cocktail and standing areas.',e0:'Celebrate',g0:'Gallery',g1:'Scenes from <em>the venue</em>',g3:'Scroll →',g4:'Full gallery',p0:'Process',p1:'Ready in <em>three steps</em>',r0:'Reservation',r1:'Is your date <em>available?</em>',r2:'Share your event type, date and approximate guest count; our team will reply on WhatsApp.',f1:'Full name',f2:'Phone',f3:'Event type',f4:'Date',f5:'Guests',f6:'Send via WhatsApp',f7:'The form passes your details to WhatsApp as a ready message.',o1:'Contact',o2:'Location',o3:'Central Karaman',o4:'Open in Maps ↗',o5:'Pages',o6:'Legal',o7:'Privacy notice (KVKK)',o8:'Cookie policy',o9:'Karaman, Türkiye',view:'View',close:'Close ✕',n5:'FAQ',v0:'Services',v1:'Every detail, <em>considered</em>',v2:'You enjoy the moment; our team takes care of the rest.',t0:'The flow of a night',t1:'From welcome <em>to the last dance</em>',t2:'A sample wedding flow. We plan the timing and programme together around your celebration.',q0:'FAQ',q1:'Questions <em>you may have</em>',k0:'Visit',k1:'Come and <em>see it in person</em>',k2:'Appointment',k3:'Get directions',k4:'Book a visit',o10:'Back to top ↑',e1:'Capella Deluxe · aerial view',nl4:'FAQ',c3:'Meet Capella',s3:'Karaman · 2026',e2:'Love',e3:'Promise',e4:'Memory',e5:'Celebration',e6:'Henna',o13:'Made by Fuli Creative',nh:'Home',pv:'Previous',nx:'Next',n6:'Contact',a9:'All spaces',ta1:'Open-Air Garden',ta2:'Grand Hall',ta3:'Boutique Hall',tb1:'Under the sky, with a tree-lined walk and stage.',tb2:'Every season; light, sound and stage ready.',tb3:'For henna, promise and family gatherings.',tc1:'Up to 1,200 guests',tc2:'Up to 700 guests',tc3:'Up to 250 guests',ph1:'Capella Deluxe · Spaces',ph2:'Spaces',ph3:'Open-air garden, grand hall and boutique hall: a stage for every kind of celebration.',ph4:'Spaces',ph5:'Capella Deluxe · Services',ph6:'Services',ph7:'Everything for your night, from light and stage to the bridal suite, and how the evening flows.',ph8:'Services',ph9:'Capella Deluxe · FAQ',ph10:'Questions',ph11:'Answers to the questions couples ask us most.',ph12:'FAQ',ph13:'Capella Deluxe · Contact',ph14:'Contact',ph15:'Check your date, visit us, or simply say hello.',ph16:'Contact',x0:'Comparison',x1:'Spaces <em>side by side</em>',x2:'See which space fits your guest count and event type in seconds.',x3:'Seated',x4:'Total capacity',x5:'Season',x6:'Summer',x7:'All year',x7b:'All year',x8:'Best for',x9:'Weddings, engagements',x10:'Weddings, engagements, henna',x11:'Henna, promise, family',x12:'Stage',x13:'Not sure which one suits you?',x14:'Let us choose together',y0:'Event types',y1:'Made for <em>every celebration</em>',y2:'From weddings to promise ceremonies, every event has its own flow and needs.',y3:'Wedding',y4:'A big night with a long guest list, first dance and stage programme.',y5:'Engagement',y6:'An elegant evening of rings, family and friends.',y7:'Henna night',y8:'An intimate night of tradition, music and colour.',y9:'Promise & coffee',y10:'A simple, stylish meeting of two families.',z1:'Phone',z2:'Write now',z3:'E-mail',z4:'Address',z5:'Central Karaman',dn0:'Day · Night',dn1:'As the sun sets, <em>the lights come on</em>',dn2:'Drag the line: a real sunset frame from a celebration and a visualisation of the night lighting.',dn3:'Sunset',dn4:'Night',dn5:'Left: real event frame · Right: night lighting visualisation',dc0:'Décor style',dc1:'Which one is <em>your style?</em>',fm0:'Venue film · 27 s',fm1:'From the entrance to the garden, <em>from the hall to the night</em>',fm2:'Discover Capella',rw0:'Our guests say',rw1:'Memories of <em>a night</em>',rw2:'18 reviews on Google ↗',rw3:'“We loved the venue we chose for our engagement, and especially Mr Alihan’s care. Attentive, friendly and helpful from start to finish… we recommend it with peace of mind.” (translated)',rw4:'Engagement · September 2026 · Google review',rw5:'“The venue was beautiful and the staff very attentive… the spaciousness, the team’s discipline, everything was lovely. We chose it for our engagement; it could well be our choice for the henna night and wedding too.” (translated)',rw6:'Engagement · December 2026 · Google review',rw7:'“We chose it for my engagement. The venue is beautiful and everyone was very attentive. Many thanks to Ms Rümeysa and her team, everything was wonderful.” (translated)',rw8:'Engagement · November 2026 · Google review',pl0:'Your event plan',pl1:'Event',pl2:'Date',pl3:'Guests',pl4:'Space',close:'Close ✕',q2:'Have a question?',q3:'Write to our team directly.',p2:'From the first message to the big night, we are with you at every step.',p3:'Reserve your date <em>today</em>',o11:'Let us plan your <em>dream night together</em>',o12:'Indoor and open-air spaces for weddings, engagements and henna nights in Karaman.',f8:'Preferred space'}};
 $$('[data-t]').forEach(e=>T.tr[e.dataset.t]=e.innerHTML);
 const D={
  feat:[{ic:'light',tr:['Işık & ses','Sahneye ve davetin ruhuna göre ayarlanan ışık ve ses düzeni.'],en:['Light & sound','Lighting and sound tuned to the stage and the mood of the night.']},
@@ -741,6 +835,57 @@ document.documentElement.style.overflow='hidden';
 (function f(){let p=Math.min(1,(performance.now()-st)/dur);if(!loaded)p=Math.min(p,.9);ct.textContent=Math.round(p*100);bar.style.width=p*100+'%';
  if(p<1)return requestAnimationFrame(f);setTimeout(()=>{pre.classList.add('done');document.documentElement.style.overflow='';document.body.classList.add('go');t0=performance.now()},80)})();
 setTimeout(()=>{loaded=true},6000)})();
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],Lg=()=>document.documentElement.lang==='en'?'en':'tr';
+/* 1. hotspot details */
+const HD=[{i:'salon-avize',tr:['Ana bina','Kapalı salon ve butik salon bu binada; avizeli giriş holüyle misafirlerinizi karşılar.'],en:['Main building','Home to the grand and boutique halls, opening with a chandelier-lit entrance hall.']},
+{i:'gal-real-1',tr:['Açık bahçe','Çiçekli kemerler, geniş dans pisti ve 1.200 misafire kadar oturma düzeni.'],en:['Garden','Floral arches, a wide dance floor and seating for up to 1,200 guests.']},
+{i:'salon-sahne',tr:['Sahne','Işık ve ses düzeniyle hazır açık hava sahnesi; giriş ve ilk dans burada.'],en:['Stage','An open-air stage ready with light and sound for the entrance and first dance.']},
+{i:'salon-yol',tr:['Tenteli teras','Gölgeli, çiçekli bir davet alanı; uzun masa düzenlerine uygun.'],en:['Canopy terrace','A shaded, flower-filled area, suited to long-table settings.']},
+{i:'salon-cephe',tr:['Ana giriş','Işıklı cephesiyle karşılama ve hatıra fotoğrafları için ilk durak.'],en:['Main entrance','The lit façade: the first stop for welcomes and keepsake photos.']},
+{i:'gal-real-5',tr:['Otopark','Mekâna bitişik otopark; misafirleriniz rahatça park eder.'],en:['Parking','On-site parking so your guests can arrive with ease.']}];
+const ae=$('#aerial');
+if(ae){const pop=document.createElement('aside');pop.className='hpop';pop.innerHTML='<img alt=""><div><span class="lbl"></span><h3></h3><p></p></div><button aria-label="Kapat">✕</button>';ae.appendChild(pop);
+ const hint=document.createElement('span');hint.className='hint';ae.appendChild(hint);
+ const setHint=()=>hint.textContent=Lg()==='tr'?'Noktalara dokunun ✦':'Tap the points ✦';setHint();
+ const open=k=>{const d=HD[k];pop.querySelector('img').src=`img/${d.i}.webp`;pop.querySelector('.lbl').textContent=String(k+1).padStart(2,'0');pop.querySelector('h3').textContent=d[Lg()][0];pop.querySelector('p').textContent=d[Lg()][1];pop.classList.add('on');$$('.hs').forEach((h,n)=>h.classList.toggle('sel',n===k))};
+ ae.addEventListener('click',e=>{const h=e.target.closest('.hs');if(h&&(e.target.closest('.d')||e.target.closest('.hlb'))){open([...ae.querySelectorAll('.hs')].indexOf(h));return}if(e.target.closest('.hpop button')||!e.target.closest('.hpop')){pop.classList.remove('on');$$('.hs').forEach(h=>h.classList.remove('sel'))}});
+ new MutationObserver(setHint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+/* 2. compare */
+const cr=$('#cmpr');if(cr){const f=()=>{$('#cmpa').style.clipPath=`inset(0 ${100-cr.value}% 0 0)`;$('#cmph').style.left=cr.value+'%'};cr.addEventListener('input',f);f()}
+/* 3. decor */
+const DS={classic:{tr:'Klasik',en:'Classic',n:{tr:'Altın tonlar, kristal avizeler ve simetrik masa düzeni.',en:'Gold tones, crystal chandeliers and symmetrical tables.'},im:[['salon-kemer',{tr:'Kemerli salon',en:'Arched hall'}],['salon-avize',{tr:'Avizeli hol',en:'Chandelier hall'}],['salon-merdiven',{tr:'Merdiven',en:'Staircase'}]]},
+modern:{tr:'Modern',en:'Modern',n:{tr:'Beyaz zeminler, sade hatlar ve ışıkla öne çıkan sahne.',en:'White floors, clean lines and a stage shaped by light.'},im:[['gal-real-3',{tr:'Dans pisti',en:'Dance floor'}],['gal-real-6',{tr:'Bahçe düzeni',en:'Garden layout'}],['salon-cephe',{tr:'Işıklı cephe',en:'Lit façade'}]]},
+romantic:{tr:'Romantik',en:'Romantic',n:{tr:'Çiçekli kemerler, pastel tonlar ve uzun davet masaları.',en:'Floral arches, pastel tones and long banquet tables.'},im:[['salon-yol',{tr:'Çiçekli yol',en:'Floral walk'}],['gal-real-8',{tr:'Çiçekli kemerler',en:'Floral arches'}],['salon-masa',{tr:'Davet masası',en:'Banquet table'}]]}};
+const dg=$('#dcg');if(dg){let cur='classic';dg.innerHTML=[0,1,2].map(i=>`<figure><figcaption></figcaption></figure>`).join('');
+ const paint=()=>{const L=Lg(),d=DS[cur];$('#dctabs').innerHTML=Object.keys(DS).map(k=>`<button role="tab" data-k="${k}" class="${k===cur?'on':''}">${DS[k][L]}</button>`).join('');$$('#dctabs button').forEach(b=>b.onclick=()=>{cur=b.dataset.k;paint()});
+  [...dg.children].forEach((fg,i)=>{const [src,cap]=d.im[i];let im=fg.querySelector(`img[data-s="${src}"]`);fg.querySelectorAll('img').forEach(x=>x.classList.remove('on'));if(!im){im=new Image();im.dataset.s=src;im.alt='';im.loading='lazy';im.src=`img/${src}.webp`;fg.prepend(im)}requestAnimationFrame(()=>im.classList.add('on'));fg.querySelector('figcaption').textContent=cap[L]});
+  const n=$('#dcn');n.style.opacity=0;setTimeout(()=>{n.textContent=d.n[L];n.style.opacity=1},200)};
+ paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}
+/* 5. film */
+const fm=$('#fmod');if(fm){const v=$('#fvid');$('#fplay').onclick=()=>{fm.classList.add('on');v.currentTime=0;v.play().catch(()=>{})};const c=()=>{fm.classList.remove('on');v.pause()};$('#fx').onclick=c;fm.onclick=e=>{if(e.target===fm)c()};addEventListener('keydown',e=>{if(e.key==='Escape'&&fm.classList.contains('on'))c()})}
+/* 6. plan summary */
+const pl=$('#plan');if(pl){const g=id=>document.getElementById(id);
+ const fmtD=v=>{if(!v)return'—';const d=new Date(v+'T12:00');return d.toLocaleDateString(Lg()==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric',weekday:'long'})};
+ const upd=()=>{const set=(id,val)=>{const el=g(id);if(el.textContent!==val){el.textContent=val;el.classList.add('fl');setTimeout(()=>el.classList.remove('fl'),600)}};
+  set('pl-t',g('ft').selectedOptions[0]?.text||'—');set('pl-d',fmtD(g('fd').value));set('pl-g',g('fg').selectedOptions[0]?.text||'—');set('pl-h',g('fh').selectedOptions[0]?.text||'—');
+  const gi=g('fg').selectedIndex,hi=+g('fh').value;let s='';const tr=Lg()==='tr';
+  if(hi===0)s=tr?['Öneri: Butik Salon veya Kapalı Salon','Öneri: Kapalı Salon','Öneri: Açık Alan','Öneri: Açık Alan'][gi]:['Suggestion: Boutique or Grand Hall','Suggestion: Grand Hall','Suggestion: Open-Air Garden','Suggestion: Open-Air Garden'][gi];
+  else if((hi===3&&gi>0)||(hi===2&&gi>2))s=tr?'Not: Misafir sayınız bu alanın kapasitesini aşabilir.':'Note: your guest count may exceed this space.';
+  g('pl-s').textContent=s};
+ ['ft','fd','fg','fh'].forEach(id=>{const el=g(id);el.addEventListener('change',upd);el.addEventListener('input',upd)});
+ setTimeout(upd,300);new MutationObserver(()=>setTimeout(upd,50)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ const bf=g('bf');bf.addEventListener('submit',()=>{},true);}
+/* 7. micro: word stagger headings + slow zoom */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const split=h=>{if(h.dataset.sp===h.innerHTML)return;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='wd';const b=document.createElement('b');b.textContent=w;s.append(b);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('wd'))walk(c)})};walk(h);let k=0;h.querySelectorAll('.wd>b').forEach(b=>b.style.transitionDelay=(k++*.07)+'s');h.dataset.sp=h.innerHTML};
+const hs=$$('.spaces h2,.feat h2,.steps h2,.dc h2,.dn h2,.rv5 h2,.cmp h2,.evs h2,.film h2');
+hs.forEach(h=>{h.classList.remove('rv');h.classList.add('ws');split(h);io.observe(h);new MutationObserver(()=>{if(h.dataset.sp!==h.innerHTML){split(h);h.classList.add('in')}}).observe(h,{childList:true})});
+setInterval(()=>hs.forEach(h=>{if(h.classList.contains('rv'))h.classList.remove('rv')}),1000);
+$$('.fc2,.rc,.ev,.tc').forEach(e=>{e.classList.add('kz');io.observe(e)});
 }
 </script>
 </body>
