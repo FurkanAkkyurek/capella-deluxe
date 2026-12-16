@@ -54,6 +54,31 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;line-hei
 .cta h2{font-size:clamp(36px,4.4vw,64px)}
 footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}footer a:hover{color:var(--acc)}
+
+/* sweet polaroid layout */
+.grid{columns:4 260px;column-gap:26px;padding:30px 6px 90px}
+.it{background:#fff;padding:10px 10px 0;border-radius:18px;box-shadow:0 14px 34px rgba(60,40,20,.10),0 2px 6px rgba(60,40,20,.06);margin:0 0 30px;overflow:visible;transform:translateY(30px) rotate(var(--r,0deg));transition:opacity .8s,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+body:not(.light) .it{background:#1b1618;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.it.in{transform:rotate(var(--r,0deg))}
+.it:hover{transform:translateY(-8px) rotate(0deg) scale(1.02);box-shadow:0 26px 50px rgba(60,40,20,.18);z-index:2}
+.it .ph{position:relative;border-radius:12px;overflow:hidden}
+.it img,.it video{border-radius:12px}
+.it figcaption{position:static;opacity:1;transform:none;background:none;color:var(--ivory);padding:14px 6px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font:italic 400 21px/1.2 "Cormorant Garamond",serif}
+.it figcaption small{font:400 10px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-style:normal}
+.it .tape{position:absolute;left:50%;top:-12px;width:74px;height:22px;margin-left:-37px;background:rgba(210,191,124,.45);border-radius:3px;transform:rotate(var(--tr,-3deg));z-index:3;opacity:.9}
+.it .heart{position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1);z-index:3}
+.it .heart svg{width:16px;height:16px;fill:#c9837a}
+.it:hover .heart{opacity:1;transform:scale(1)}
+.it .play{width:58px;height:58px;margin:-29px;background:rgba(255,255,255,.85);border:0}.it .play svg{fill:#15110e}
+.it:hover .play{background:var(--acc)}
+.hd{position:relative}
+.hd .spk{position:absolute;width:44px;pointer-events:none;animation:tw2 5s ease-in-out infinite}
+@keyframes tw2{50%{transform:scale(.55) rotate(45deg);opacity:.35}}
+.hd .pt{position:absolute;width:30px;pointer-events:none;animation:flo 7s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-14px) rotate(25deg)}}
+.tabs button{background:rgba(var(--fgr),.03)}
+.tabs button i{font-style:normal;margin-right:6px;color:var(--acc)}
+
 .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}.wa svg{width:26px;height:26px;fill:#15110e}
 </style></head>
 <body class="light">
@@ -63,7 +88,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   <div class="r"><button class="ib" id="thm" aria-label="Tema"><svg viewBox="0 0 24 24"><circle class="sun" cx="12" cy="12" r="4.5"/><g class="sun"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button><button class="ib" id="lng">EN</button><a class="btn" href="iletisim.html#rezervasyon"><span data-t="c1">Tarih sorgula</span><i>→</i></a></div>
 </header>
 <main class="wrap">
-  <div class="hd"><div><div class="lbl" data-t="g0">Capella Deluxe · Galeri</div><h1 style="margin-top:14px" data-t="g1">Fotoğraf <em>& video</em></h1></div><p data-t="g2">Gerçek davetlerden kareler, mekân görselleri ve videolar. Bir karenin üzerine tıklayarak büyük görebilirsiniz.</p></div>
+  <div class="hd"><img class="spk" src="img/dec-sparkle.png" alt="" style="right:6%;top:40px"><img class="spk" src="img/dec-sparkle.png" alt="" style="left:38%;top:90px;width:26px;animation-delay:1.8s"><img class="pt" src="img/dec-petal-1.png" alt="" style="right:22%;top:70px"><img class="pt" src="img/dec-petal-2.png" alt="" style="right:30%;bottom:10px;width:22px;animation-delay:2.5s"><div><div class="lbl" data-t="g0">Capella Deluxe · Galeri</div><h1 style="margin-top:14px" data-t="g1">Fotoğraf <em>& video</em></h1></div><p data-t="g2">Davetlerimizden anlar, mekândan kareler ve videolar. Bir karenin üzerine tıklayarak büyük görebilirsiniz.</p></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
   <div class="cta"><h2 data-t="g3">Bu sahne <em>sizin olsun</em></h2><a class="btn" href="iletisim.html#rezervasyon"><span data-t="c1">Tarih sorgula</span><i>→</i></a></div>
@@ -74,9 +99,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 <script>
 {
 const D={"img": [{"i": "gal-real-1", "c": "real", "tr": "Bahçede düğün gecesi", "en": "Wedding night in the garden"}, {"i": "gal-real-2", "c": "real", "tr": "Kuşbakışı davet", "en": "Celebration from above"}, {"i": "gal-real-3", "c": "real", "tr": "Masalar ve dans pisti", "en": "Tables and dance floor"}, {"i": "gal-real-4", "c": "real", "tr": "Açık alan, gün batımı", "en": "Garden at sunset"}, {"i": "gal-real-5", "c": "real", "tr": "Capella Deluxe ve çevresi", "en": "The venue and surroundings"}, {"i": "gal-real-6", "c": "real", "tr": "Ana bina ve bahçe", "en": "Main building and garden"}, {"i": "gal-real-7", "c": "real", "tr": "Davet akşamı", "en": "Evening of the celebration"}, {"i": "gal-real-8", "c": "real", "tr": "Çiçekli kemerler", "en": "Floral arches"}, {"i": "salon-cephe", "c": "mekan", "tr": "Ön cephe", "en": "The façade"}, {"i": "salon-dis", "c": "bahce", "tr": "Bahçede davet", "en": "Garden reception"}, {"i": "salon-yol", "c": "bahce", "tr": "Bahçe yolu", "en": "Garden walk"}, {"i": "salon-sahne", "c": "bahce", "tr": "Açık hava sahnesi", "en": "Open-air stage"}, {"i": "salon-kusbakisi", "c": "mekan", "tr": "Kuşbakışı", "en": "Aerial view"}, {"i": "salon-avize", "c": "mekan", "tr": "Avizeli hol", "en": "Chandelier hall"}, {"i": "salon-kemer", "c": "mekan", "tr": "Kemerli salon", "en": "Arched hall"}, {"i": "salon-merdiven", "c": "mekan", "tr": "Merdiven", "en": "Staircase"}, {"i": "alyanslar", "c": "detay", "tr": "Alyanslar", "en": "The rings"}, {"i": "yuzuk-takma", "c": "detay", "tr": "Söz anı", "en": "The promise"}, {"i": "gelin-ayakkabi-buket", "c": "detay", "tr": "Hazırlık", "en": "Getting ready"}, {"i": "duvak-el", "c": "detay", "tr": "Duvak", "en": "The veil"}, {"i": "gelin-buket-duvak", "c": "detay", "tr": "Gelin buketi", "en": "Bridal bouquet"}, {"i": "cift-pembe-buket", "c": "detay", "tr": "Buket", "en": "The bouquet"}, {"i": "cift-teras", "c": "detay", "tr": "İlk dans", "en": "First dance"}, {"i": "cift-deniz", "c": "detay", "tr": "Gün batımı", "en": "Golden hour"}, {"i": "cift-opucuk", "c": "detay", "tr": "An", "en": "The moment"}], "vid": [{"n": "01", "tr": "Capella tanıtım", "en": "Capella intro", "o": "v"}, {"n": "02", "tr": "İç mekân", "en": "Interior", "o": "v"}, {"n": "03", "tr": "Giriş", "en": "Entrance", "o": "v"}, {"n": "04", "tr": "Davet gecesi · drone", "en": "Celebration · drone", "o": "h"}, {"n": "05", "tr": "Detaylar", "en": "Details", "o": "v"}, {"n": "06", "tr": "Bahçe · drone", "en": "Garden · drone", "o": "h"}, {"n": "07", "tr": "Kuşbakışı tur", "en": "Aerial tour", "o": "h"}, {"n": "08", "tr": "Açık alan", "en": "Open-air", "o": "h"}, {"n": "09", "tr": "Karşılama", "en": "Welcome", "o": "v"}, {"n": "10", "tr": "Davet akşamı", "en": "Evening event", "o": "h"}, {"n": "11", "tr": "Kısa an", "en": "Short moment", "o": "v"}]};const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const T={tr:{},en:{n1:'Spaces',n2:'Services',n3:'Gallery',n4:'FAQ',n6:'Contact',c1:'Check a date',g0:'Capella Deluxe · Gallery',g1:'Photos <em>& video</em>',g2:'Scenes from real celebrations, venue visuals and videos. Click any frame to view it large.',g3:'Make this stage <em>yours</em>',cr:'Made by Fuli Creative',ck:'Cookie policy'}};
+const T={tr:{},en:{n1:'Spaces',n2:'Services',n3:'Gallery',n4:'FAQ',n6:'Contact',c1:'Check a date',g0:'Capella Deluxe · Gallery',g1:'Photos <em>& video</em>',g2:'Moments from our celebrations, the venue and our videos. Click any frame to view it large.',g3:'Make this stage <em>yours</em>',cr:'Made by Fuli Creative',ck:'Cookie policy'}};
 $$('[data-t]').forEach(e=>T.tr[e.dataset.t]=e.innerHTML);
-const CAT={tr:{all:'Tümü',video:'Videolar',real:'Gerçek davetler',mekan:'Mekân',bahce:'Bahçe',detay:'Detaylar'},en:{all:'All',video:'Videos',real:'Real events',mekan:'Venue',bahce:'Garden',detay:'Details'}};
+const CAT={tr:{all:'Tümü',video:'Videolar',real:'Davetler',mekan:'Mekân',bahce:'Bahçe',detay:'Detaylar'},en:{all:'All',video:'Videos',real:'Celebrations',mekan:'Venue',bahce:'Garden',detay:'Details'}};
 let L='tr';try{L=localStorage.getItem('cap-lang')||'tr'}catch(e){}
 {let th='light';try{th=localStorage.getItem('cap-theme2')||'light'}catch(e){}document.body.classList.toggle('light',th!=='dark')}
 $('#thm').onclick=()=>{const l=document.body.classList.toggle('light');try{localStorage.setItem('cap-theme2',l?'light':'dark')}catch(e){}};
@@ -84,11 +109,12 @@ let F=(location.hash||'#all').slice(1);if(!CAT.tr[F])F='all';
 const items=[];D.vid.forEach(v=>items.push({t:'v',c:'video',...v}));D.img.forEach(m=>items.push({t:'i',...m}));
 // interleave: videos spread among images for "all"
 const order=[];{const vs=items.filter(x=>x.t==='v'),is=items.filter(x=>x.t==='i');let a=0,b=0;while(a<vs.length||b<is.length){if(b<is.length)order.push(is[b++]);if(b<is.length)order.push(is[b++]);if(a<vs.length)order.push(vs[a++])}}
+const R=[-1.6,1.2,-.6,1.8,-1.1,.7,1.4,-1.9];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
 function render(){document.documentElement.lang=L;$$('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(v!=null)e.innerHTML=v});$('#lng').textContent=L==='tr'?'EN':'TR';
  const cnt=k=>k==='all'?items.length:items.filter(x=>x.c===k).length;
- $('#tabs').innerHTML=Object.keys(CAT.tr).map(k=>`<button data-k="${k}" class="${k===F?'on':''}">${CAT[L][k]}<span>${cnt(k)}</span></button>`).join('');
- $('#grid').innerHTML=order.map((x,i)=>x.t==='v'?`<figure class="it" data-i="${i}" data-c="video"><video src="vid/video-${x.n}.mp4" poster="vid/poster-${x.n}.webp" muted loop playsinline preload="none"></video><span class="badge">Video</span><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span><figcaption>${x[L]}<small>${CAT[L].video}</small></figcaption></figure>`:`<figure class="it" data-i="${i}" data-c="${x.c}"><img src="img/${x.i}.webp" alt="${x[L]}" loading="lazy"><figcaption>${x[L]}<small>${CAT[L][x.c]}</small></figcaption>${x.c==='real'?`<span class="badge">${L==='tr'?'Gerçek':'Real'}</span>`:''}</figure>`).join('');
+ $('#tabs').innerHTML=Object.keys(CAT.tr).map(k=>`<button data-k="${k}" class="${k===F?'on':''}"><i>${({all:'✦',video:'▶',real:'♥',mekan:'⌂',bahce:'❀',detay:'✿'})[k]}</i>${CAT[L][k]}<span>${cnt(k)}</span></button>`).join('');
+ $('#grid').innerHTML=order.map((x,i)=>x.t==='v'?`<figure class="it" data-i="${i}" data-c="video" style="--r:${R[i%R.length]}deg;--tr:${R[(i+3)%R.length]*2}deg">${i%3===0?'<span class="tape"></span>':''}<div class="ph"><video src="vid/video-${x.n}.mp4" poster="vid/poster-${x.n}.webp" muted loop playsinline preload="none"></video><span class="play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span></div><figcaption>${x[L]}<small>${CAT[L].video}</small></figcaption></figure>`:`<figure class="it" data-i="${i}" data-c="${x.c}" style="--r:${R[i%R.length]}deg;--tr:${R[(i+3)%R.length]*2}deg">${i%3===0?'<span class="tape"></span>':''}<div class="ph"><img src="img/${x.i}.webp" alt="${x[L]}" loading="lazy"><span class="heart"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z"/></svg></span></div><figcaption>${x[L]}<small>${CAT[L][x.c]}</small></figcaption></figure>`).join('');
  filt();$$('.it').forEach(e=>{io.observe(e);e.onclick=()=>open(+e.dataset.i);const v=e.querySelector('video');if(v){e.onmouseenter=()=>{v.play().catch(()=>{})};e.onmouseleave=()=>{v.pause()}}});
  $$('#tabs button').forEach(b=>b.onclick=()=>{F=b.dataset.k;history.replaceState(null,'','#'+F);$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filt()});}
 function filt(){$$('.it').forEach(e=>e.classList.toggle('hide',F!=='all'&&e.dataset.c!==F))}
