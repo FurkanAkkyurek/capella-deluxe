@@ -667,11 +667,13 @@ body:has(.ov.on) .nav .lang button.on{background:var(--ivory)!important;color:va
 <style>
 /* slogan rotator */
 .htx h1.slg{display:grid}
-.htx h1 .sg{grid-area:1/1;display:block;font-style:normal}
+.htx h1 .sg{grid-area:1/1;display:block;font-style:normal;opacity:0;transition:opacity .55s ease}
+.htx h1 .sg.on{opacity:1;transition:opacity .9s ease .15s}
 body.go .htx h1 .sg span b{animation:none;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
 body.go .htx h1 .sg.on span b{transform:none}
-body.go .htx h1 .sg.out span b{transform:translateY(-110%)}
-.htx h1 .sg.rst span b{transition:none!important;transform:translateY(105%)!important}
+body.go .htx h1 .sg.out span b{transform:translateY(-140%)}
+.htx h1 .sg:not(.on):not(.out) span b{transform:translateY(140%)}
+.htx h1 .sg.rst span b{transition:none!important;transform:translateY(140%)!important}
 body.go .htx h1 .sg span:nth-child(2) b{transition-delay:.12s}
 .sgd{display:flex;gap:8px;justify-content:center;margin-top:22px;opacity:0;transition:opacity 1s .9s}
 body.go .sgd{opacity:1}
