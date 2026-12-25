@@ -720,6 +720,11 @@ body.go .sgd{opacity:1}
 /* events grid with 6 cards */
 .evg.ev6{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:900px){.evg.ev6{grid-template-columns:1fr 1fr}}@media(max-width:520px){.evg.ev6{grid-template-columns:1fr}}
+/* facts: 3 salon + 2 */
+.facts{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.facts .fc2{grid-column:span 2}.facts .fc2:nth-child(n+4){grid-column:span 3}
+@media(max-width:900px){.facts{grid-template-columns:1fr 1fr!important}.facts .fc2,.facts .fc2:nth-child(n+4){grid-column:auto}.facts .fc2:nth-child(3){grid-column:span 2}}
+@media(max-width:560px){.facts{grid-template-columns:1fr!important}.facts .fc2:nth-child(3){grid-column:auto}}
 /* music */
 @media(max-width:1560px){.nav .tel{display:none}}
 .nav .ncta{white-space:nowrap}
@@ -844,7 +849,7 @@ const D={
   {t:'20:00',i:'cift-teras',tr:['Giriş & ilk dans','Işıklar kısılır; sahne sizin, gecenin en özel anı.'],en:['Entrance & first dance','The lights dim; the stage is yours for the most special moment.']},
   {t:'21:00',i:'salon-masa',tr:['Yemek & sohbet','Masalarda ikram servisi, arka planda canlı müzik.'],en:['Dinner & conversation','Dinner is served at the tables with live music in the background.']},
   {t:'22:30',i:'alyanslar',tr:['Pasta & takı','Pasta kesimi ve takı merasimi, aileler bir arada.'],en:['Cake & gifts','Cake cutting and the gift ceremony, families together.']},
-  {t:'23:30',i:'cift-opucuk',tr:['Son dans','Gece, sevdiklerinizle birlikte son şarkıyla kapanır.'],en:['Last dance','The night closes with one last song among loved ones.']}],
+  {t:'23:00',i:'cift-opucuk',tr:['Son dans','Gece, sevdiklerinizle birlikte son şarkıyla kapanır.'],en:['Last dance','The night closes with one last song among loved ones.']}],
  faq:[{tr:['Ne kadar önceden rezervasyon yapmalıyım?','Yaz ayları ve hafta sonları erken dolar. Tarihiniz netleşir netleşmez müsaitliği sormanızı öneririz.'],en:['How far ahead should we book?','Summer months and weekends fill up early. We recommend checking availability as soon as your date is set.']},
   {tr:['Salonu önceden gezebilir miyim?','Elbette. Randevu alarak açık alanı ve salonlarımızı yerinde görebilirsiniz.'],en:['Can we visit the venue first?','Of course. Book an appointment to see the garden and halls in person.']},
   {tr:['Hava bozarsa açık alan daveti ne olur?','Açık alan davetlerinde hava durumuna karşı alternatif planı baştan birlikte konuşuyoruz.'],en:['What if the weather turns on an open-air event?','For open-air events we agree on a weather back-up plan together from the start.']},
@@ -864,9 +869,10 @@ const D={
   {x:34,y:53,dx:-120,dy:-150,tr:['Tenteli teras','Gölgeli davet alanı'],en:['Canopy terrace','Shaded reception']},
   {x:58,y:65,dx:110,dy:110,tr:['Ana giriş','Karşılama'],en:['Main entrance','Welcome']},
   {x:37,y:86,dx:-170,dy:-40,tr:['Vale & otopark','Kapıda karşılama'],en:['Valet & parking','Met at the door']}],
- facts2:[{n:3,img:'salon-cephe',w:'100%',tr:['farklı davet alanı','Capella Garden · Jardin Secret · Cristyall Hall'],en:['event spaces','Capella Garden · Jardin Secret · Cristyall Hall']},
-  {n:1400,img:'salon-dis',w:'100%',tr:['Capella Garden','Toplam misafir · oturma düzeninde 1.200'],en:['Capella Garden','Total guests · 1,200 seated']},
+ facts2:[{n:1400,img:'salon-dis',w:'100%',tr:['Capella Garden','Açık alan · oturma düzeninde 1.200'],en:['Capella Garden','Open-air · 1,200 seated']},
   {n:700,img:'salon-avize',w:'100%',tr:['Jardin Secret','Kış bahçesi · oturma düzeninde 600'],en:['Jardin Secret','Winter garden · 600 seated']},
+  {n:230,img:'salon-kemer',w:'100%',tr:['Cristyall Hall','Kapalı salon · oturma düzeninde 200'],en:['Cristyall Hall','Indoor hall · 200 seated']},
+  {n:3,img:'salon-cephe',w:'100%',tr:['farklı davet alanı','Capella Garden · Jardin Secret · Cristyall Hall'],en:['event spaces','Capella Garden · Jardin Secret · Cristyall Hall']},
   {n:6,img:'cift-teras',w:'100%',tr:['davet türü','Düğün · nişan · kına · söz · doğum günü · yemek'],en:['event types','Wedding · engagement · henna · promise · birthday · dinner']}],
  stepx:[{ic:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',tr:'Randevuyla gezi',en:'Visit by appointment'},{ic:'<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/>',tr:'Form veya WhatsApp',en:'Form or WhatsApp'},{ic:'<path d="M5 12.5 9.5 17 19 7.5"/>',tr:'Plan & sözleşme',en:'Plan & contract'}],
  types:{tr:['Düğün','Nişan','Kına','Söz / Kahve','Doğum Günü','Yemek Organizasyonu'],en:['Wedding','Engagement','Henna night','Promise / Coffee','Birthday','Dinner event']},
